@@ -3,8 +3,6 @@ import { Resend } from "resend";
 import fs from "fs";
 import path from "path";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 // ─── Rate Limiter ─────────────────────────────────────────────────────────────
 // Max 3 submissions per IP per 10 minutes
 const RATE_LIMIT_MAX = 3;
@@ -140,6 +138,8 @@ export async function POST(req: NextRequest) {
 
   // ── Send emails ──
   try {
+    // Created per request so the site can be built without an API key
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const from = process.env.FROM_EMAIL ?? "Volenti <onboarding@resend.dev>";
     const businessEmail = process.env.BUSINESS_EMAIL ?? "";
 
